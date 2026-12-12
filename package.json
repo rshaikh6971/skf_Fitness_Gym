@@ -1,0 +1,17 @@
+﻿{
+  "name": "gymos",
+  "private": true,
+  "packageManager": "npm@11",
+  "scripts": {
+    "dev": "npm run web:dev",
+    "web:dev": "npm --prefix apps/web run dev",
+    "api:dev": "npm --prefix apps/api run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "build": "npm run web:build && npm --prefix apps/api run build",
+    "typecheck": "npm --prefix apps/web run typecheck && npm --prefix apps/api run typecheck",
+    "lint": "npm --prefix apps/web run lint && npm --prefix apps/api run lint",
+    "db:generate": "npm --prefix apps/api run prisma:generate",
+    "db:migrate": "npm --prefix apps/api run prisma:migrate",
+    "db:seed": "npm --prefix apps/api run prisma:seed"
+  }
+}
