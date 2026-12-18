@@ -9,6 +9,7 @@ import { ZodError } from "zod";
 import authRoutes from "./routes/auth";
 import memberRoutes from "./routes/members";
 import publicGymRoutes from "./routes/public-gym";
+import seoRoutes from "./routes/seo";
 
 if(process.env.NODE_ENV==="production"&&(!process.env.JWT_ACCESS_SECRET||!process.env.JWT_REFRESH_SECRET)){
   throw new Error("JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be configured in production.");
@@ -28,6 +29,7 @@ const authLimiter=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:"draft
 app.use("/api/v1/auth",authLimiter,authRoutes);
 app.use("/api/v1/members",memberRoutes);
 app.use("/api/v1/public/gyms",rateLimit({windowMs:15*60*1000,limit:40,standardHeaders:"draft-8",legacyHeaders:false}),publicGymRoutes);
+app.use("/api/v1/seo",seoRoutes);
 
 const openApi={openapi:"3.0.3",info:{title:"GymOS API",version:"1.0.0",description:"Versioned GymOS API. Gym context is derived from the authenticated access token."},servers:[{url:"/"}],paths:{
 "/api/v1/health":{get:{summary:"Health check",responses:{"200":{description:"Service is available."}}}},

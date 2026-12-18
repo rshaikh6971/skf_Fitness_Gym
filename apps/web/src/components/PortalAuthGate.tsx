@@ -14,9 +14,9 @@ export default function PortalAuthGate({role,children}:{role:PortalRole;children
    try{
     let response=await fetch(api+"/api/v1/auth/me",{credentials:"include",cache:"no-store"});
     if(!response.ok){const refresh=await fetch(api+"/api/v1/auth/refresh",{method:"POST",credentials:"include",cache:"no-store"});if(refresh.ok)response=await fetch(api+"/api/v1/auth/me",{credentials:"include",cache:"no-store"})}
-    if(!response.ok){window.location.replace("/login");return}
+    if(!response.ok){window.location.replace(role==="admin"?"/admin/login":"/login");return}
     const result=await response.json();
-    if(result.user?.platformRole!==roleValues[role]){window.location.replace("/login");return}
+    if(result.user?.platformRole!==roleValues[role]){window.location.replace(role==="admin"?"/admin/login":"/login");return}
     if(alive)setState("ready");
    }catch{if(alive){setMessage("The GymOS API is unavailable. Start the API to verify this workspace session.");setState("error")}}
   }
@@ -24,7 +24,7 @@ export default function PortalAuthGate({role,children}:{role:PortalRole;children
   return ()=>{alive=false};
  },[role]);
  if(state==="ready")return children;
- return <main className="portal-auth-state"><span className="section-kicker">SECURE WORKSPACE</span><h1>{state==="checking"?"Checking your session…":"We couldn’t verify access."}</h1><p>{state==="checking"?"Confirming your GymOS account before showing workspace information.":message}</p><Link href="/login" className="btn btn-outline">{state==="checking"?"Return to sign in":"Try sign in again"} →</Link></main>
+ return <main className="portal-auth-state"><span className="section-kicker">{role==="admin"?"SECURE ADMIN CONSOLE":"SECURE WORKSPACE"}</span><h1>{state==="checking"?"Checking your session…":"We couldn’t verify access."}</h1><p>{state==="checking"?"Confirming your GymOS account before showing workspace information.":message}</p><Link href={role==="admin"?"/admin/login":"/login"} className="btn btn-outline">{state==="checking"?"Return to sign in":"Try sign in again"} →</Link></main>
 }
 
 

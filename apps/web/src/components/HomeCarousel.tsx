@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 const slides=[
- {image:"/images/editorial/women-strength.jpg",alt:"Member building strength during a training session",eyebrow:"MEMBER EXPERIENCE",title:"Make a strong first impression.",text:"Give new members a clear path from their first question to their first visit.",href:"/features/member-management",link:"Member management"},
- {image:"/images/editorial/woman-training.jpg",alt:"Member training with focused coaching",eyebrow:"COACHING & TEAMWORK",title:"Keep good coaching personal.",text:"Help coaches and front-desk staff stay close to the details that support each member.",href:"/features/trainer-management",link:"Trainer operations"},
- {image:"/images/editorial/gym-interior.jpg",alt:"Modern gym floor ready for members",eyebrow:"OWNER WORKSPACE",title:"See the work behind the floor.",text:"Bring your members, plans, and day-to-day operations into a clearer owner view.",href:"/features/gym-management",link:"Gym management"}
+ {image:"/images/editorial/women-strength.jpg",alt:"Member building strength during a training session",eyebrow:"MEMBER EXPERIENCE",title:"Make a strong first impression.",text:"Make it easy for prospective members to ask about a visit or program, then keep their interests and follow-up context available to your team.",href:"/features/member-management",link:"Member management"},
+ {image:"/images/editorial/woman-training.jpg",alt:"Member training with focused coaching",eyebrow:"COACHING & TEAMWORK",title:"Keep good coaching personal.",text:"Keep coaches and front-desk staff connected to member details, visit context, and the follow-ups that help make every interaction more personal.",href:"/features/trainer-management",link:"Trainer operations"},
+ {image:"/images/editorial/gym-interior.jpg",alt:"Modern gym floor ready for members",eyebrow:"OWNER WORKSPACE",title:"See the work behind the floor.",text:"Review member activity, membership plans, and daily operations together so owners can spot what needs attention and keep work moving.",href:"/features/gym-management",link:"Gym management"}
 ];
 export default function HomeCarousel(){const[index,setIndex]=useState(0);const[paused,setPaused]=useState(false);const slide=slides[index]!;
  useEffect(()=>{if(paused||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const timer=window.setInterval(()=>setIndex(current=>(current+1)%slides.length),6500);return()=>window.clearInterval(timer)},[paused]);

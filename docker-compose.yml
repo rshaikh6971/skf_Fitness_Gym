@@ -3,7 +3,7 @@
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: gymos
-      POSTGRES_PASSWORD: gymos_dev
+      POSTGRES_PASSWORD: "6266759454"
       POSTGRES_DB: gymos
     ports:
       - "5432:5432"

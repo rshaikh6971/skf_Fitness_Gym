@@ -112,6 +112,9 @@ model Gym {
   trialLeads          TrialLead[]
   membershipApplications MembershipApplication[]
   contactInquiries GymContactInquiry[]
+  seoPages SeoPage[]
+  seoRedirects SeoRedirect[]
+  seoSetting SeoSetting?
   @@index([status, createdAt])
 }
 
@@ -353,6 +356,115 @@ model GymWebsiteContent {
   published Boolean  @default(false)
   updatedAt DateTime @updatedAt
   createdAt DateTime @default(now())
+}
+
+model SeoPage {
+  id          String       @id @default(cuid())
+  gymId       String?
+  scopeSlug   String       @unique
+  gym         Gym?         @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  url         String
+  published   Boolean      @default(true)
+  metaTitle   String?
+  description String?
+  keywords    String?
+  canonical   String?
+  robots      String       @default("index,follow")
+  author      String?
+  language    String       @default("en")
+  og          SeoOpenGraph?
+  twitter     SeoTwitter?
+  schemas     SeoSchema[]
+  images      SeoImage[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([gymId, slug])
+  @@index([gymId, published, updatedAt])
+}
+
+model SeoOpenGraph {
+  id          String  @id @default(cuid())
+  pageId      String  @unique
+  page        SeoPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  title       String?
+  description String?
+  image       String?
+  imageAlt    String?
+  type        String  @default("website")
+  siteName    String?
+  locale      String  @default("en_US")
+  updatedAt   DateTime @updatedAt
+}
+
+model SeoTwitter {
+  id          String  @id @default(cuid())
+  pageId      String  @unique
+  page        SeoPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  card        String  @default("summary_large_image")
+  title       String?
+  description String?
+  image       String?
+  imageAlt    String?
+  site        String?
+  creator     String?
+  updatedAt   DateTime @updatedAt
+}
+
+model SeoSchema {
+  id        String   @id @default(cuid())
+  pageId    String
+  page      SeoPage  @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type      String
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([pageId, type])
+}
+
+model SeoImage {
+  id          String   @id @default(cuid())
+  pageId      String?
+  page        SeoPage? @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  url         String
+  fileName    String
+  title       String?
+  alt         String?
+  description String?
+  caption     String?
+  keywords    String?
+  width       Int?
+  height      Int?
+  mimeType    String?
+  fileSize    Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([pageId, updatedAt])
+}
+
+model SeoRedirect {
+  id        String   @id @default(cuid())
+  gymId     String?
+  gym       Gym?     @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  source    String
+  target    String
+  status    Int      @default(301)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([gymId, source])
+}
+
+model SeoSetting {
+  id        String   @id @default(cuid())
+  gymId     String?  @unique
+  scopeKey  String   @unique @default("global")
+  gym       Gym?     @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  robotsTxt String   @default("User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/")
+  sitemapEnabled Boolean @default(true)
+  updatedAt DateTime @updatedAt
 }
 
 model TrialLead {

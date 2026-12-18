@@ -45,6 +45,24 @@ Docker is not installed in the current environment, so the migration SQL has not
 - [ ] Add payment checkout, staff notifications, media upload/video gallery, custom-domain routing, and database-backed dynamic sitemap.
 
 Visitor pages use original SVG artwork as temporary visuals because image generation was unavailable. Configured published gallery items can replace the artwork. Testimonials and transformation stories are omitted unless a gym publishes them.
+
+## SEO management — Phase 1 foundations (2026-12-15)
+
+- [x] Add normalized Prisma models for page metadata, Open Graph, Twitter Cards, JSON-LD schemas, image metadata, redirects, and robots settings, scoped to the platform or a gym tenant.
+- [x] Add a non-destructive PostgreSQL migration for the SEO tables and indexes.
+- [x] Add authenticated, scope-checked SEO page CRUD, metadata, social-card, schema, image-metadata, redirect, robots/settings, dashboard-statistics, and audit APIs.
+- [x] Expose published/indexable metadata, robots directives, and sitemap entries through read-only public endpoints.
+- [x] Add a platform-admin SEO editor for page title, description, keywords, canonical, robots, Open Graph, Twitter, publish state, and create/update/delete actions.
+- [x] Connect server-rendered metadata lookup for the homepage, company pages, feature/solution pages, and tenant gym pages, with existing metadata as fallback.
+- [x] Connect sitemap and robots generation to persisted SEO settings.
+- [x] Validate the Prisma schema and pass API and web TypeScript checks.
+- [ ] Seed existing public page routes into SEO records and provide sensible metadata defaults.
+- [ ] Add a configured media storage provider before implementing actual image upload/replace/delete; the upload endpoint currently returns 503 and image APIs manage metadata for existing image URLs.
+- [ ] Add owner UI for tenant SEO, full image/schema/technical settings interfaces, redirect execution middleware, per-page SEO previews, and editor/manager/viewer role permissions.
+- [ ] Apply the migration to PostgreSQL and exercise the routes against a running database. `prisma migrate deploy` and seeding were attempted against the local `gymos` database, but the database rejected the configured credentials; migration and seed completion could not be verified.
+- [ ] Add API and frontend integration tests, dynamic blog/content routes, and server-rendered JSON-LD tests.
+
+The initial SEO phase is deliberately partial. The SEO editor is available at `/admin/seo` for authenticated platform administrators. SEO APIs are under `/api/v1/seo`; administrative endpoints require the existing platform-admin or gym-owner access token, while `/public/*` endpoints expose published page fields only. No upload provider, database instance, or test suite is configured yet, so those items remain pending rather than being represented as complete.
 ## Important limits
 
 The role-specific screens are route and UX scaffolds, not authenticated production portals. Only owner authentication and member CRUD API foundations exist. The dashboard and homepage product figures are labeled preview data. Razorpay, email, Cloudinary, Redis/BullMQ, reports, and live support workflows are not connected. Legal documents are drafts, not legal advice or approved contracts.
